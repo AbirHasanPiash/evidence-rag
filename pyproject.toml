@@ -7,7 +7,19 @@ authors = [
     { name = "MD. ABIR HASAN PIASH", email = "abirhasanpiash@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "docling>=2.159.1",
+    "httpx>=0.29.0",
+    "langfuse>=5.3.0",
+    "numpy>=2.5.5",
+    "openai>=3.74.1",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
+    "ranx>=0.3.21",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+]
 
 [project.scripts]
 evidence-rag = "evidence_rag:main"
@@ -62,3 +74,15 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
+
+# ---------------------------------------------------------------- torch
+# macOS uses PyPI's build, which includes MPS. On Linux PyPI's build pulls in CUDA
+# (several GB), so CI takes the CPU-only build instead.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
